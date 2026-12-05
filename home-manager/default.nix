@@ -66,7 +66,7 @@ in
       enable = true;
       initContent = lib.mkMerge [
         (lib.mkBefore (
-          lib.optionalString pkgs.stdenv.isDarwin ''
+          lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
             # Prefer Nix paths over Homebrew (macOS only)
             path=("/run/current-system/sw/bin" "/etc/profiles/per-user/${userName}/bin" "$HOME/.nix-profile/bin" $path)
           ''
