@@ -64,6 +64,9 @@ in
     };
     zsh = {
       enable = true;
+      profileExtra = lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+      '';
       initContent = lib.mkMerge [
         (lib.mkBefore (
           lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
